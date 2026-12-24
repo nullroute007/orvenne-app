@@ -1,0 +1,90 @@
+@import "tailwindcss";
+@import "lenis/dist/lenis.css";
+
+.curtain { position: fixed; inset: 0; z-index: 90; display: flex; flex-direction: column; gap: 16px; align-items: center; justify-content: center; background: #141414; color: #F6F5F2; letter-spacing: .4em; pointer-events: none; animation: lift .9s cubic-bezier(.65,0,.35,1) .8s forwards; }
+.curtain path { stroke-dasharray: 100; animation: draw .7s ease both; }
+@keyframes draw { from { stroke-dashoffset: 100; } }
+@keyframes lift { to { transform: translateY(-101%); visibility: hidden; } }
+@media (prefers-reduced-motion: reduce) { .curtain { display: none; } }
+
+.roll { display: block; height: 1.4em; line-height: 1.4em; overflow: hidden; }
+.roll > span { display: block; transition: transform .45s cubic-bezier(.16,1,.3,1); }
+.roll > span::after { content: attr(data-text); display: block; }
+a:hover .roll > span { transform: translateY(-50%); }
+
+header { transition: background-color .4s, color .4s, transform .5s; }
+header[data-dark] { background: #141414; color: #F6F5F2; border-color: transparent; }
+
+:root {
+  color-scheme: light;
+  --alabaster: #F6F5F2;
+  --stone: #EAE8E3;
+  --hairline: #DCD9D0;
+  --obsidian: #141414;
+  --slate-ink: #65635E;
+  --bronze: #A65E3E;
+  --bronze-ink: #8F4F33;
+}
+
+@theme inline {
+  --color-alabaster: var(--alabaster);
+  --color-stone: var(--stone);
+  --color-hairline: var(--hairline);
+  --color-obsidian: var(--obsidian);
+  --color-slate-ink: var(--slate-ink);
+  --color-bronze: var(--bronze);
+  --color-bronze-ink: var(--bronze-ink);
+  --font-serif: var(--font-cormorant);
+  --font-sans: var(--font-inter);
+  --font-mono: var(--font-plex);
+}
+
+@layer base {
+  body { background: var(--alabaster); color: var(--obsidian); }
+  button, a { cursor: pointer; transition: color .25s, background-color .25s, border-color .25s, opacity .25s, translate .25s; }
+  button:hover:not(:disabled), a:hover { opacity: .8; }
+  button:active:not(:disabled) { scale: .96; }
+  :focus-visible { outline: 2px solid var(--obsidian); outline-offset: 3px; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* menu underline aur logo */
+  header nav a { position: relative; }
+  header nav a::after { content: ""; position: absolute; left: 0; right: 0; bottom: -6px; height: 1px; background: var(--bronze); scale: 0 1; transform-origin: left; transition: scale .4s; }
+  header nav a:hover::after { scale: 1 1; }
+  header a svg { transition: rotate .7s; }
+  header a:hover svg { rotate: 180deg; }
+
+  /* buttons aur lists */
+  button.border:hover:not(:disabled) { translate: 0 -3px; }
+  #hero aside > div { transition: translate .35s, background-color .35s; }
+  #hero aside > div:hover { translate: -8px 0; }
+  footer li { cursor: pointer; transition: translate .3s, color .3s; }
+  footer li:hover { translate: 10px 0; color: var(--bronze); }
+  footer a svg { transition: rotate .3s, scale .3s; }
+  footer a:hover svg { rotate: -12deg; scale: 1.3; }
+
+  /* tasveerein */
+  figure, .card { overflow: hidden; }
+  .card img, figure img, .film img, .hang .pic { transition: scale .8s cubic-bezier(.16,1,.3,1), filter .5s; }
+  .card:hover img, figure:hover img, .film img:hover, .hang:hover .pic { scale: 1.1; }
+  h2, h3 { transition: letter-spacing .5s, color .5s; }
+  h2:hover, h3:hover { letter-spacing: .04em; color: var(--bronze); }
+
+  [aria-label^="Zoom "] > span { animation: pulse 1.8s infinite; }
+  @keyframes pulse { from { box-shadow: 0 0 0 0 var(--bronze); } to { box-shadow: 0 0 0 16px transparent; } }
+
+  .marquee { animation: marquee 30s linear infinite; }
+  .marquee:hover { animation-play-state: paused; }
+  @keyframes marquee { to { translate: -50% 0; } }
+
+  .rise { animation: rise .9s cubic-bezier(.16,1,.3,1) both; }
+  @keyframes rise { from { opacity: 0; translate: 0 60px; } }
+
+  dialog[open] { animation: drawer .5s cubic-bezier(.65,0,.35,1); }
+  @keyframes drawer { from { translate: 100% 0; } }
+}
+html, body { overflow-x: clip; }
+
+@supports (animation-timeline: view()) { @media (prefers-reduced-motion: no-preference) { .grid > article, figure img { animation: reveal linear both; animation-timeline: view(); animation-range: entry 0% cover 25%; } } }
+@keyframes reveal { from { opacity: 0; translate: 0 60px; } }
