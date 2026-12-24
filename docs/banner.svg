@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 420">
+  <rect width="1280" height="420" fill="#141414"/>
+  <g fill="none" stroke-width="2">
+    <path d="M652 68 A34 34 0 1 0 673 84" stroke="#F6F5F2"/>
+    <path d="M640 52 V142" stroke="#A65E3E"/>
+  </g>
+  <g fill="#F6F5F2" font-family="Georgia, serif" text-anchor="middle">
+    <text x="652" y="262" font-size="104" letter-spacing="24">ORVENNE</text>
+    <text x="640" y="326" font-size="30" font-style="italic" fill="#A65E3E">Architecture you can wear.</text>
+  </g>
+</svg>
