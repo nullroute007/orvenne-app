@@ -7,7 +7,7 @@ const serif = Cormorant_Garamond({ subsets: ["latin"], weight: ["400", "500"], s
 const sans = Inter({ subsets: ["latin"], variable: "--font-inter" });
 const mono = IBM_Plex_Mono({ subsets: ["latin"], weight: "400", variable: "--font-plex" });
 
-const url = "https://orvennedesign.vercel.app";
+const url = "https://orvenneedesign.vercel.app";
 const title = "ORVENNE — Architecture you can wear";
 const description = "An interactive fashion store design concept for apparel, footwear and eyewear, by Ahmad Shabbir.";
 
