@@ -28,11 +28,14 @@ export const sizes: Record<Type, string[]> = {
 
 const usd = (n: number) => Math.ceil(n / 2800) * 10 - 1;
 
+const houses = ["Marlow","Calder","Ashby","Linden","Orsay","Vale","Noor","Soren","Aster","Cove","Ridge","Ellis"];
+const kinds: Record<Type, string> = { Glasses: "Frame", Jacket: "Coat", Trousers: "Trouser", Shoes: "Shoe", Bag: "Bag" };
+
 export const item = (type: Type, look: number) => {
   const id = `${type}-${look}`;
   if (look >= 200) {
     const p = SHOP.find((s) => s.look === look)!;
-    return { id, type, look, name: p.name, price: usd(prices[p.type]) };
+    return { id, type, look, name: houses[(look - 201) % houses.length] + " " + kinds[p.type], price: usd(prices[p.type]) + ((look * 7) % 9) * 5 };
   }
   const [name, price] = data[type as Exclude<Type, "Bag">][look % 6];
   const color = Math.floor(look / 6);

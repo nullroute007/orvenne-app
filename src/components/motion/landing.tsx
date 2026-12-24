@@ -7,7 +7,7 @@ import { SplitText } from "gsap/SplitText";
 import { useGSAP } from "@gsap/react";
 
 gsap.registerPlugin(ScrollTrigger, SplitText, useGSAP);
-const stats = [[6, "Looks"], [4, "Categories"], [120, "Variations"]] as const;
+const stats = [[6, "Looks"], [4, "Categories"], [24, "Rail pieces"]] as const;
 
 export default function Landing() {
   const root = useRef<HTMLDivElement>(null);
